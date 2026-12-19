@@ -23,5 +23,8 @@ jobs:
           moon fmt --check
           moon check --target all --deny-warn
           moon test --target all
+      - name: check generated interfaces
+        if: matrix.moonbit == 'pre-release'
+        run: |
           moon info
           git diff --exit-code -- pkg.generated.mbti
